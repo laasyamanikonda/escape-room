@@ -1,97 +1,84 @@
-# Overtime Workstation - Escape Room Computers
+# Overtime Workstation
 
-A retro Windows 95-style desktop for an office-themed escape room. **Two interns, two laptops** stay in
-the computer room; two more interns work the physical puzzles in the "file room" and relay information.
-Each laptop shows a different half of every clue, so the two computer interns have to combine them.
+A live escape room set in a fictional office, with a retro Windows 95-style "workstation" that ties the
+physical puzzles together. Players are unpaid interns stuck on mandatory overtime. They can't clock out
+until they've solved every task on the company computers.
 
-No build step, no dependencies, no internet needed. Just open `index.html` on each laptop.
+Built with plain HTML, CSS and JavaScript: no frameworks, no build step, and it runs fully offline.
 
-## Files
+**[▶ Play the live demo](https://laasyamanikonda.github.io/escape-room/)**
 
-| File | What it is |
+## Photos & Video
+
+<!--
+  Add files to the media/ folder, then uncomment the lines you need.
+
+  ![The file room wall of posters](media/posters-wall.jpg)
+  ![Coffee station](media/coffee-station.jpg)
+  ![Stamping ritual](media/stamps.jpg)
+  ![The workstation desktop](media/desktop-screenshot.png)
+
+  Video: link to the file, or drag the .mp4 into GitHub's README editor to get an inline player.
+  [Watch a full playthrough](media/playthrough.mp4)
+-->
+
+## How It Plays
+
+The team splits across two rooms:
+
+- **Computer room:** two interns, each on their own laptop.
+- **File room:** everyone else, working the physical puzzles.
+
+Each laptop shows **only half of every clue**. The two computer interns have to piece their halves
+together and talk with the file room to get anywhere. Communication is the core mechanic.
+
+1. **Clock in.** Each laptop opens on an overtime notice, picks *Intern 1* or *Intern 2*, and starts a
+   short countdown while the rest of the team leaves for the file room.
+2. **Solve three tasks, in any order.** Each one unlocks a letter and a timestamped log entry.
+3. **Clock out.** Enter the four letters, ordered by their timestamps, into `Clock_Out.exe` to win.
+
+## The Puzzles
+
+| Task | On the computer | In the file room | Unlocks |
+| --- | --- | --- | --- |
+| **Wall of Inspiration** | A split memo with riddles pointing to four corner posters | Stretch string between the four posters to form an X; read the word where the lines cross | A letter |
+| **Break Room Orders** | A split coffee receipt, read aloud | Identify cups by smell and add each order's add-in; the one cup that gets creamer reveals a letter | A letter |
+| **Onboarding Ritual** | A split pamphlet about "leaving a mark" | Each player stamps a letter on a finger; linking hands spells a password that opens a locked file | A letter |
+| **HR Message** | A cheeky bonus question from HR | — | The final letter |
+
+## Features
+
+- **Two-player split clues:** each piece of content is tagged for Intern 1, Intern 2, or both.
+- **Hint system with time penalties:** every hint adds one minute to that laptop's stopwatch. Hints are
+  tiered, from gentle nudges to the full answer.
+- **Authentic desktop feel:** draggable and maximizable windows, a Start menu, a taskbar clock, a
+  notepad for tracking answers, and a few jokes (an empty Recycle Bin, a Shut Down button that refuses).
+- **Saved progress:** state is stored in the browser, so an accidental refresh loses nothing.
+- **Game-master controls:** keyboard shortcuts to reset between teams or fix a wrong intern pick.
+- **Content separated from logic:** all text, answers and hints live in one config file, so the room can
+  be re-themed without touching the game code.
+
+## Tech
+
+| File | Purpose |
 | --- | --- |
-| `index.html` | Page skeleton |
-| `styles.css` | The Windows 95 look |
-| `config.js` | **Everything you'll edit:** letters, answers, clue text, hints, which intern sees what |
-| `app.js` | Game logic (you shouldn't need to touch this) |
+| `index.html` | Page structure |
+| `styles.css` | Windows 95 visual style |
+| `config.js` | All game content: clues, answers, hints, and which intern sees what |
+| `app.js` | Window manager, intro flow, answer checking, hints and stopwatch, saved state |
 
-## Game flow
+## Running It
 
-1. **Intro (each laptop):** read the overtime notice, click **I am Intern 1** or **I am Intern 2**, then a
-   15-second countdown runs while everyone else leaves for the file room. Confirming starts that laptop's
-   stopwatch.
-2. **Desktop:** three folders (any order): **Wall_of_Inspiration** (posters + string), **Break_Room_Orders**
-   (coffee receipt), **Onboarding_Ritual** (stamps). Plus `My_Notes.txt` for tracking letters,
-   `HR_Message.txt` (the cheeky 4th letter) and `Clock_Out.exe` (the 4-letter lock code).
-3. **Hints:** every puzzle has a Hint button. Each hint adds 1:00 to that laptop's stopwatch (the coffee
-   puzzle also has a separate "need more supplies?" button that costs a minute and reveals the backup
-   creamer location). The posters puzzle has 5 hints: a general one, then one per corner.
-4. **Ending:** entering the correct 4-letter code in `Clock_Out.exe` stops the stopwatch.
+Open `index.html` in a browser on each laptop. No server or internet connection is needed.
 
-## The posters puzzle (physical setup)
+**Game-master shortcuts**
 
-Walls covered in motivational posters and employee-of-the-month photos. Stretchy string held at four
-corner posters makes an X; the X crosses over the word **DREAMS**.
-
-| Corner | What's there |
+| Action | How |
 | --- | --- |
-| Top left | the PURPOSE poster |
-| Bottom left | the FLOWERS poster |
-| Bottom right | the CAT poster |
-| Top right | the word "OFFICE" on the office poster |
+| Reset a laptop between teams | Open `index.html?reset`, or press **Ctrl + Alt + R** |
+| Switch a laptop between Intern 1 and 2 | **Ctrl + Alt + I** (progress is kept) |
 
-The computer person types `DREAMS` into the folder and gets the letter.
+The two laptops run independently, so reset both before each new team.
 
-## How the two-intern split works
-
-The laptops are **independent** (a static site can't talk between two computers). Each keeps its own
-progress, hints and stopwatch, and nothing is locked behind the other laptop, so `HR_Message.txt` and
-`Clock_Out.exe` are always on the desktop. Either laptop can enter any answer. Use the stopwatch of the
-laptop that clocks out as the team time.
-
-In `config.js`, clue pieces are tagged `intern: 1` or `intern: 2` and only show on that laptop. Untagged
-pieces show on both. To move a piece, change its number:
-
-- posters memo: `posters.parts`
-- coffee receipt orders: `coffee.receipt.orders` (plus `subIntern` / `timeLineIntern` for the two text lines)
-- stamps pamphlet: `stamps.pamphletParts`
-
-A small "Page 1 of 2" / "Page 2 of 2" label is shown under each split clue. Set `pageLabel: ""` to hide it.
-
-## Customizing (all in `config.js`)
-
-- **Letters / final word:** `letters` and `order`. Placeholder word is **D-A-Y-S**.
-- **Poster answer:** `posters.answer` (`DREAMS`). **Stamp password:** `stamps.password` (`TEAMWORK`).
-- **Lock-order clues:** each task's `orderClue` timestamp. Players put the letters in the order of the
-  logged times; the HR bonus letter's message is timestamped last.
-- **Backup creamer location:** `coffee.specialHint.text`.
-- **Hint cost / countdown length:** `hintPenaltySeconds`, `gateCountdownSeconds`.
-
-### Swapping the stamp pamphlet for a video
-
-1. Put your video in an `assets/` folder next to `index.html` (MP4 / H.264 is safest).
-2. In `config.js`, set `stamps.videoSrc: "assets/ritual.mp4"` (and optionally `videoPoster`).
-3. Set it back to `""` to bring the pamphlet back. Both interns see the same video.
-
-## Running a session (game master)
-
-- Progress is saved in each laptop's browser, so a refresh won't lose anything.
-- **Reset between teams (do this on BOTH laptops):** open `index.html?reset`, or press **Ctrl + Alt + R**.
-- **Fix a wrong Intern pick without losing progress:** press **Ctrl + Alt + I** to swap that laptop
-  between Intern 1 and Intern 2.
-- Test the whole flow yourself first, then reset both laptops before the real team plays.
-
-## Putting it on GitHub / GitHub Pages
-
-```bash
-git add .
-git commit -m "Posters puzzle + two-intern split"
-git push
-```
-
-Pages updates a minute or two after each push. (First time? In the repo: **Settings -> Pages -> Deploy
-from a branch -> `main` / root**.)
-
-Heads-up for your portfolio: the answers are in `config.js`, which is public on GitHub. Change the
-letters/passwords before running a real game, or keep the live game build in a private repo and show the
-public one as a demo.
+> **Spoiler note:** the answers are readable in `config.js`. This public version is a demo; change the
+> letters and passwords before running a real game.

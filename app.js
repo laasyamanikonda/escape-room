@@ -1,6 +1,6 @@
 /* ============================================================================
    Escape room workstation - game logic.
-   All content/answers live in config.js. You shouldn't need to edit this file.
+   Content and answers are defined in config.js.
    ============================================================================ */
 (() => {
   'use strict';
@@ -349,9 +349,7 @@
 
   function stampsHTML() {
     const s = C.stamps;
-    /* VIDEO SWAP: if config.js has stamps.videoSrc set (e.g. "assets/ritual.mp4")
-       the video is shown here instead of the pamphlet (both interns see it).
-       See the instructions in config.js. */
+    /* If stamps.videoSrc is set, show the video instead of the pamphlet. */
     if (s.videoSrc) {
       return `<div class="video-wrap"><video controls preload="metadata" ${s.videoPoster ? `poster="${s.videoPoster}"` : ''} src="${s.videoSrc}"></video></div>`;
     }

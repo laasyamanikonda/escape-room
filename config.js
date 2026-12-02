@@ -1,30 +1,21 @@
 /* ============================================================================
-   CONFIG - everything you'll want to edit lives in this file.
-   You should never need to touch app.js or styles.css to change content.
+   Game content: letters, answers, clue text and hints.
 
-   Text fields marked "html" accept basic HTML (<p>, <b>, <i>, <br>, <ul>...).
-
-   TWO INTERNS, TWO LAPTOPS
-   Each laptop is set to "Intern 1" or "Intern 2" at the start. Wherever you see
-   an `intern: 1` or `intern: 2` tag below, that piece of the clue is only shown
-   on that intern's screen. A piece with no tag shows on both screens. To move a
-   piece to the other intern, just change its number.
-   The two laptops do not talk to each other: each keeps its own progress,
-   stopwatch and hints.
+   Pieces tagged `intern: 1` or `intern: 2` are shown only on that laptop;
+   untagged pieces are shown on both. Fields named `html` accept basic HTML.
    ============================================================================ */
 
 window.ESCAPE_CONFIG = {
 
   companyName: "Wayfair Insurance Company",
 
-  /* Each hint adds this many seconds to the stopwatch (60 = 1 minute). */
+  /* Stopwatch penalty per hint, in seconds. */
   hintPenaltySeconds: 60,
 
-  /* How long the "please relocate your teammates" countdown runs at the start. */
+  /* Length of the opening "relocation" countdown, in seconds. */
   gateCountdownSeconds: 15,
 
-  /* Small label under each split clue so players realize there's another half.
-     {n} becomes 1 or 2. Set to "" to hide it. */
+  /* Label under each split clue; {n} is the intern number. "" hides it. */
   pageLabel: "Page {n} of 2",
 
 
@@ -86,14 +77,13 @@ window.ESCAPE_CONFIG = {
     folderName: "Wall_of_Inspiration",
     tab: "WALL OF INSPIRATION",
 
-    /* The clue, split across the two interns. */
     parts: [
       { intern: 1, html: `
         <p><b>MEMO</b> &mdash; FACILITIES<br>
            <b>RE:</b> The Wall of Motivation</p>
            <p>Hope you're loving all of the inspiration you see around the room!!!! </p>
            <p>Not all of the posters are decoration. Four of the posters were hung with great
-           care, and they are the only ones that matter.</i></p>
+           care, and they are the only ones that matter.</p>
            <p>Top right: Your FAVORITE place on earth!!!</p>
         <p>Bottom right: I <b>SMELL</b> a mouse!</p>` },
            
@@ -103,21 +93,18 @@ window.ESCAPE_CONFIG = {
         <p>Employees who look at one poster at a time tend to miss the big
            picture. <b>Look around the room for something to CONNECT the dots! X marks the spot!</b></p>
         <p>Top left: The ____ of your life is to work here!</p>
-        <p>Bottom left: Get out a writing utensil for all that paperwork you'll be doing!</p>
-        
-      </div>` }
+        <p>Bottom left: Get out a writing utensil for all that paperwork you'll be doing!</p>` }
     ],
 
     answerLabel: "Enter your word from the wall:",
     submitText: "Submit to Facilities",
     wrongText: "Submission rejected. That is not where X marks the spot.",
     successText: "Facilities approves. The wall has never been more inspirational.",
-    /* The word the computer person types (case and spaces are ignored). */
+    /* Case and spaces are ignored. */
     answer: "DREAMS",
-    /* Shown on completion. This is how players figure out the lock order. */
+    /* Shown on completion; the timestamps set the order of the final code. */
     orderClue: "Logged 7:00 AM - OPENING shift",
 
-    /* Hint 1 is general; hints 2-5 give one corner each. Each costs one hint. */
     hints: [
       "The string is in the bottom tier of the cart. Use it to connect the corners provided to you.",
       "TOP LEFT corner: PURPOSE.",
@@ -142,14 +129,13 @@ window.ESCAPE_CONFIG = {
 
     receipt: {
       shop: "UNPAID EXPERIENCE CAFE",
-      sub: "Next up, your favorite activity: making coffee. Everyone's drinks sure do <b>SMELL GREAT</b>!! Make sure you don't sneak a sip (although we have no way of knowing ",
-      subIntern: 1,          // which intern sees the `sub` line (remove to show both)
+      sub: "Next up, your favorite activity: making coffee. Everyone's drinks sure do <b>SMELL GREAT</b>!! Make sure you don't sneak a sip (although we have no way of knowing if you did).",
+      subIntern: 1,
       orderNo: "Order #4471",
       timeLine: "Make each cup like your (nonexistent) paycheck depends on it!! And, remember: you'll never get this all done in time if you don't work together.",
-      timeLineIntern: 2,     // which intern sees the `timeLine` line (remove to show both)
+      timeLineIntern: 2,
       footer: ["Tip: $0.00 (interns work for 'experience')", "Thank you! Come back never."],
 
-      /* Exactly ONE of these says "add creamer". */
       orders: [
         { intern: 1, name: "Ollie",    drink: "Vanilla Latte",    addIn: "add sugar" },
         { intern: 2, name: "Mei",      drink: "Black Coffee",     addIn: "add stevia" },
@@ -170,9 +156,7 @@ window.ESCAPE_CONFIG = {
     hints: [
       "Smell each cup, and match the customization to each cup accordingly.",
       "Nearly every order has a similar customization. Look for the one that doesn't.",
-    ],
-
-    /* The separate "I used the creamer on the wrong cup" button. Costs one hint. */
+    ]
   },
 
 
@@ -187,15 +171,7 @@ window.ESCAPE_CONFIG = {
     folderName: "Onboarding_Ritual",
     tab: "WELCOME TO THE FAMILY",
 
-    /* ---------------------------------------------------------------------
-       HOW TO REPLACE THE PAMPHLET WITH A VIDEO
-       1. Make a folder called "assets" next to index.html and put your video
-          in it (MP4 / H.264 plays everywhere), e.g.  assets/ritual.mp4
-       2. Set videoSrc below to that path:   videoSrc: "assets/ritual.mp4",
-       3. (Optional) set videoPoster to a still image path for the thumbnail.
-       When videoSrc is not empty the pamphlet is hidden and BOTH interns see
-       the same video instead. Set it back to "" to bring the pamphlet back.
-       ------------------------------------------------------------------- */
+    /* Optional: a video path (e.g. "assets/ritual.mp4") replaces the pamphlet for both interns. */
     videoSrc: "",
     videoPoster: "",
 
@@ -211,9 +187,9 @@ window.ESCAPE_CONFIG = {
     ],
 
     lockedFileName: "ritual_results.txt",
-    passwordLabel: "This file is password protected. Pa ssword:",
+    passwordLabel: "This file is password protected. Password:",
     submitText: "Unlock",
-    /* The password the linked fingers spell (case and spaces are ignored). */
+    /* Case and spaces are ignored. */
     password: "TEAMWORK",
     wrongText: "Incorrect password. Access denied.",
 
