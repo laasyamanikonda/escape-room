@@ -7,7 +7,7 @@
 
 window.ESCAPE_CONFIG = {
 
-  companyName: "Wayfair Insurance Company",
+  companyName: "Deskbound Insurance Co.",
 
   /* Stopwatch penalty per hint, in seconds. */
   hintPenaltySeconds: 60,
@@ -31,7 +31,7 @@ window.ESCAPE_CONFIG = {
     windowTitle: "OVERTIME_NOTICE.txt - Notepad",
     html: `
       <p><b>TO:</b> All Interns<br>
-         <b>FROM:</b> Wayfair Insurance Company<br>
+         <b>FROM:</b> Deskbound Insurance Co.<br>
          <b>RE:</b> Mandatory Overtime (again)</p>
       <p>Congratulations! Due to a scheduling oversight, you are all still in the
          building. Nobody clocks out until every task on these workstations has been
@@ -177,12 +177,12 @@ window.ESCAPE_CONFIG = {
 
     pamphletParts: [
       { intern: 1, html: `
-        <h2>Welcome to the Wayfair Insurance Company!</h2>
-        <p>At Wayfair, we believe in <i>tradition</i>.</p>
+        <h2>Welcome to Deskbound Insurance Co.!</h2>
+        <p>At Deskbound, we believe in <i>tradition</i>.</p>
         <p>Our company has a ritual: every employee is imprinted with our core values!
            You'll find the supplies you need in red & blue.` },
       { intern: 2, html: `
-        <p>When deciphering the code, remember that <b>team bonding</b> is essential. Everyone's <b>HANDS</b> share the work here at Wayfair, and we must stay <b>INTERLINKED</b> to be successful.  </p>
+        <p>When deciphering the code, remember that <b>team bonding</b> is essential. Everyone's <b>HANDS</b> share the work here at Deskbound, and we must stay <b>INTERLINKED</b> to be successful.  </p>
         <p class="small">By way of this ritual, we want to LEAVE A MARK on you!</p>` }
     ],
 
